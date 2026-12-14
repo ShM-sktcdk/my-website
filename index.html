@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a0d">
+  <title>قوانين الرول بلاي | RP RULES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#090a0d; --panel:#111318; --panel2:#171a20; --silver:#d9dde5;
+      --muted:#9299a6; --line:rgba(220,225,235,.13); --white:#f7f8fa;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:"Cairo",sans-serif}
+    a{color:inherit;text-decoration:none}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(9,10,13,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav{max-width:1180px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.5px}
+    .brand-mark{width:39px;height:39px;border:1px solid #aeb4c0;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#343943,#101216);box-shadow:0 0 22px #c5ccd51c}
+    .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;line-height:1.2}
+    .nav-links{display:flex;gap:20px;color:#c3c7d0;font-size:13px}
+    .nav-links a:hover{color:#fff}
+    .menu-btn{display:none;background:none;border:1px solid var(--line);color:white;border-radius:9px;padding:7px 11px;font:inherit}
+    .hero{min-height:440px;display:flex;align-items:center;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(7,8,11,.92),rgba(7,8,11,.64)),url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=85") center/cover}
+    .hero:after{content:"";position:absolute;inset:auto 0 0;height:130px;background:linear-gradient(transparent,var(--bg))}
+    .hero-inner{width:100%;max-width:1180px;margin:auto;padding:75px 22px;position:relative;z-index:1}
+    .eyebrow{color:#c7ccd5;font-size:12px;letter-spacing:3px;font-weight:800}
+    h1{font-size:clamp(38px,7vw,70px);line-height:1.15;margin:14px 0;color:#fff;font-weight:900}
+    h1 span{color:#bfc5d0;text-shadow:0 4px 25px #fff2}
+    .hero p{max-width:580px;color:#c0c4cd;line-height:2;font-size:15px;margin:0 0 24px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{border:1px solid #cbd0d9;background:linear-gradient(135deg,#e5e8ed,#969eaa);color:#101216;padding:11px 22px;border-radius:10px;font-family:inherit;font-weight:900;cursor:pointer}
+    .btn.secondary{background:#ffffff0b;color:#e8ebf0;border-color:var(--line)}
+    .wrap{max-width:1180px;margin:auto;padding:0 22px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:-18px;position:relative;z-index:2}
+    .stat{background:linear-gradient(145deg,#191c23,#101216);border:1px solid var(--line);border-radius:14px;padding:17px 20px;text-align:center}
+    .stat strong{font-size:23px;color:#e6e9ef;display:block}
+    .stat span{font-size:12px;color:var(--muted)}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:55px 0 20px}
+    .section-head h2{font-size:27px;margin:0;font-weight:900}
+    .section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+    .search{width:min(310px,100%);background:#12151a;border:1px solid var(--line);border-radius:10px;padding:11px 14px;color:white;font:inherit;outline:none}
+    .search:focus{border-color:#aeb5c2}
+    .category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .category{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.25s}
+    .category:hover{transform:translateY(-4px);border-color:#aeb5c255;box-shadow:0 15px 35px #0006}
+    .cover{height:165px;position:relative;background-size:cover;background-position:center}
+    .cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#101216 0%,transparent 75%)}
+    .cover-label{position:absolute;z-index:1;bottom:13px;right:17px;font-size:20px;font-weight:900;text-shadow:0 2px 10px #000}
+    .category-body{padding:17px 18px 19px}
+    .category-body h3{margin:0 0 9px;font-size:17px}
+    .rules{padding:0 19px 0 0;margin:0;color:#c3c7d0;font-size:13px;line-height:2.05}
+    .rules li{padding-right:2px;margin:3px 0}
+    .tag{display:inline-block;margin-top:13px;padding:4px 10px;border:1px solid var(--line);border-radius:30px;color:#aeb5c2;font-size:10px}
+    .empty{display:none;text-align:center;padding:30px;color:var(--muted);border:1px dashed var(--line);border-radius:12px;margin-top:15px}
+    .notice{margin:48px 0 60px;padding:23px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(120deg,#1b1e25,#101216)}
+    .notice h3{margin:0 0 8px;font-size:18px}
+    .notice p{margin:0;color:#b8bec9;font-size:13px;line-height:2}
+    footer{border-top:1px solid var(--line);padding:25px 20px;text-align:center;color:#858c99;font-size:12px}
+    footer b{color:#dce0e7}
+    @media(max-width:800px){.category-grid{grid-template-columns:repeat(2,1fr)}.nav-links{gap:12px}}
+    @media(max-width:600px){
+      .nav{padding:11px 16px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:64px;right:12px;left:12px;background:#13161c;border:1px solid var(--line);border-radius:12px;padding:15px;flex-direction:column}.nav-links.open{display:flex}
+      .hero{min-height:390px}.hero-inner{padding:60px 18px}.hero p{font-size:13px}
+      .wrap{padding:0 15px}.stats{gap:7px}.stat{padding:12px 5px}.stat strong{font-size:19px}.stat span{font-size:10px}
+      .section-head{align-items:stretch;flex-direction:column;margin-top:42px}.search{width:100%}.category-grid{grid-template-columns:1fr;gap:13px}.cover{height:180px}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <a class="brand" href="#">
+        <span class="brand-mark">RP</span>
+        <span>قوانين الرول بلاي<small>ROLEPLAY RULES</small></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">الرئيسية</a><a href="#rules">القوانين</a><a href="#important">تنبيهات مهمة</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div class="eyebrow">WELCOME TO ROLEPLAY</div>
+        <h1>عِش الدور…<br><span>والتزم بالقانون</span></h1>
+        <p>مرحباً بك في دليل قوانين الرول بلاي. اقرأ القوانين جيداً قبل المشاركة، واحترم اللاعبين لتحافظ على تجربة ممتعة وعادلة للجميع.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#rules">استعراض القوانين</a>
+          <a class="btn secondary" href="#important">اقرأ التنبيهات</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><strong>06</strong><span>أقسام القوانين</span></div>
+        <div class="stat"><strong>RP</strong><span>نظام تقمص الأدوار</span></div>
+        <div class="stat"><strong>24/7</strong><span>العب باحترام</span></div>
+      </div>
+
+      <section id="rules">
+        <div class="section-head">
+          <div><h2>أقسام القوانين</h2><p>اختر القسم واقرأ التعليمات الخاصة به</p></div>
+          <input class="search" id="search" type="search" placeholder="ابحث عن قانون..." aria-label="ابحث عن قانون">
+        </div>
+
+        <div class="category-grid" id="categoryGrid">
+          <article class="category" data-search="عام metagaming powergaming rdm vdm fear rp">
+            <div class="cover" style="background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=80')"><span class="cover-label">القوانين العامة</span></div>
+            <div class="category-body"><h3>القوانين العامة</h3>
+              <ul class="rules">
+                <li>يمنع استخدام معلومات حصلت عليها خارج اللعبة داخل الرول بلاي (Meta Gaming).</li>
+                <li>يمنع إجبار لاعب على تصرف غير واقعي (Power Gaming).</li>
+                <li>يمنع الاعتداء أو القتل دون سبب وسيناريو واضح.</li>
+                <li>يجب احترام جميع اللاعبين وعدم تخريب السيناريوهات.</li>
+              </ul><span class="tag">GENERAL RULES</span>
+            </div>
+          </article>
+
+          <article class="category" data-search="شرطة امن عسكري police">
+            <div class="cover" style="background-image:url('https://images.unsplash.com/photo-1453873531674-2151bcd01707?auto=format&fit=crop&w=900&q=80')"><span class="cover-label">قوانين الشرطة</span></div>
+            <div class="category-body"><h3>الشرطة والعسكريون</h3>
+              <ul class="rules">
+                <li>الالتزام بالتسلسل الإداري والتعليمات الرسمية.</li>
+                <li>التعامل باحترام ومهنية مع المواطنين.</li>
+                <li>يمنع استغلال الصلاحيات أو استخدام المنصب لمصلحة شخصية.</li>
+                <li>توثيق الإجراءات المهمة واتباع أنظمة المدينة.</li>
+              </ul><span class="tag">POLICE DEPARTMENT</span>
+            </div>
+          </article>
+
+          <article class="category" data-search="اجرام عصابات سرقة gangs crime">
+            <div class="cover" style="background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=80')"><span class="cover-label">قوانين الإجرام</span></div>
+            <div class="category-body"><h3>العصابات والإجرام</h3>
+              <ul class="rules">
+                <li>يجب وجود سبب وسيناريو واضح لأي نشاط إجرامي داخل اللعبة.</li>
+                <li>يمنع الاعتداء العشوائي على اللاعبين.</li>
+                <li>يمنع استغلال الثغرات أو التنسيق خارج اللعبة للحصول على أفضلية.</li>
+                <li>احترام حدود المناطق والأنظمة المعتمدة في المدينة.</li>
+              </ul><span class="tag">CRIME & GANGS</span>
+            </div>
+          </article>
+
+          <article class="category" data-search="اسعاف مستشفى طبيب ems hospital">
+            <div class="cover" style="background-image:url('https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=900&q=80')"><span class="cover-label">قوانين الإسعاف</span></div>
+            <div class="category-body"><h3>الإسعاف والمستشفى</h3>
+              <ul class="rules">
+                <li>التعامل مع الحالات بهدوء واحترافية.</li>
+                <li>إعطاء الأولوية للحالات الطارئة حسب نظام المدينة.</li>
+                <li>يمنع استغلال الوظيفة أو رفض الحالات دون سبب داخل السيناريو.</li>
+                <li>الحفاظ على سرية معلومات المرضى داخل الرول بلاي.</li>
+              </ul><span class="tag">MEDICAL DEPARTMENT</span>
+            </div>
+          </article>
+
+          <article class="category" data-search="سيارات مركبات مطاردات قيادة vehicle driving">
+            <div class="cover" style="background-image:url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80')"><span class="cover-label">قوانين المركبات</span></div>
+            <div class="category-body"><h3>المركبات والمطاردات</h3>
+              <ul class="rules">
+                <li>القيادة بطريقة واقعية تناسب نوع المركبة والطريق.</li>
+                <li>يمنع استخدام المركبات بشكل غير واقعي لتجاوز السيناريو.</li>
+                <li>احترام إشارات المرور وأنظمة القيادة المعتمدة.</li>
+                <li>يجب الالتزام بقواعد المطاردات الخاصة بالسيرفر.</li>
+              </ul><span class="tag">VEHICLES & DRIVING</span>
+            </div>
+          </article>
+
+          <article class="category" data-search="عقوبات مخالفة ادارة تحذير باند punishments">
+            <div class="cover" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80')"><span class="cover-label">العقوبات والمخالفات</span></div>
+            <div class="category-body"><h3>العقوبات والمخالفات</h3>
+              <ul class="rules">
+                <li>تُحدد العقوبة بحسب نوع المخالفة وتكرارها.</li>
+                <li>يحق للإدارة مراجعة الأدلة قبل اتخاذ القرار.</li>
+                <li>يمنع انتحال صفة الإدارة أو تزوير القرارات.</li>
+                <li>تُقدّم الاعتراضات عبر القنوات الرسمية للسيرفر.</li>
+              </ul><span class="tag">PUNISHMENTS</span>
+            </div>
+          </article>
+        </div>
+        <div class="empty" id="empty">ما لقينا قوانين تطابق بحثك.</div>
+      </section>
+
+      <section class="notice" id="important">
+        <h3>صنع</h3>
+        <p>عبدالرحمن قتيبة تلاليني الصف اولى / 4.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>جميع الحقوق محفوظة © <b>RP RULES</b> — صُمم لعشاق الرول بلاي</footer>
+
+  <script>
+    const search = document.getElementById('search');
+    const cards = [...document.querySelectorAll('.category')];
+    const empty = document.getElementById('empty');
+    search.addEventListener('input', () => {
+      const q = search.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach(card => {
+        const match = (card.innerText + ' ' + card.dataset.search).toLowerCase().includes(q);
+        card.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      empty.style.display = visible ? 'none' : 'block';
+    });
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    }));
+  </script>
+</body>
+</html>
